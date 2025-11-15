@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5 mb-5">
+    <h3 class="mb-3">Bienvenue sur ouoba electronic, une platforme concus pour les passionne de la nouvelle technologie.</h3>
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card shadow" style="width: 18rem;">
+            <div class="card-body">
+                
+        <button><a href="{% url 'deconnexion' %}">Déconnexion</a></button>
+                 
+                <h5 class="card-title">ELECTRONIC</h5>
+                <h6 class="card-subtitle mb-2 text-muted">electronique pour tous</h6>
+                <p class="card-text">tous le monde doit avoir des notions sur l'electronique</p>
+                <a href="#" class="card-link btn-primary">les details </a>
+                <a href="#" class="card-link btn-primary"> vers autrs</a>
+            </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

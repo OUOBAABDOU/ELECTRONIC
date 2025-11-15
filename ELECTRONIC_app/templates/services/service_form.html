@@ -1,0 +1,340 @@
+{% extends 'base.html' %}
+{% load static crispy_forms_tags %}
+
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un service - {{ block.super }}{% endblock %}
+
+{% block extra_css %}
+{{ form.media.css }}
+<style>
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-text {
+        color: #6c757d;
+        font-size: 0.875em;
+    }
+    
+    .btn-add-media {
+        margin-top: 1rem;
+    }
+    
+    .preview-image {
+        max-width: 100px;
+        max-height: 100px;
+        margin: 5px;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 3px;
+    }
+    
+    .file-preview {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 10px;
+    }
+    
+    .file-preview-item {
+        position: relative;
+        margin: 5px;
+        text-align: center;
+    }
+    
+    .file-preview-remove {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 20px;
+        height: 20px;
+        background: #dc3545;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+    }
+    
+    .file-preview-caption {
+        font-size: 12px;
+        word-break: break-all;
+        max-width: 100px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-{% if form.instance.pk %}edit{% else %}plus-circle{% endif %} me-2"></i>
+                        {% if form.instance.pk %}Modifier{% else %}Ajouter{% endif %} un service
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        {% csrf_token %}
+                        
+                        <!-- Informations de base -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light">
+                                <h5 class="mb-0">Informations générales</h5>
+                            </div>
+                            <div class="card-body">
+                                {{ form|crispy }}
+                            </div>
+                        </div>
+                        
+                        <!-- Fichiers multimédias -->
+                        <div class="card mb-4">
+                            <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Fichiers multimédias</h5>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="add-more">
+                                    <i class="fas fa-plus"></i> Ajouter un fichier
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                {{ formset.management_form }}
+                                <div id="formset-container">
+                                    {% for form in formset %}
+                                    <div class="media-formset-item mb-4 p-3 border rounded">
+                                        <div class="row">
+                                            <div class="col-md-5">
+                                                <div class="form-group">
+                                                    {{ form.file.label_tag }}
+                                                    {{ form.file }}
+                                                    {% if form.file.help_text %}
+                                                    <small class="form-text text-muted">{{ form.file.help_text }}</small>
+                                                    {% endif %}
+                                                    {% if form.file.errors %}
+                                                    <div class="invalid-feedback d-block">
+                                                        {{ form.file.errors }}
+                                                    </div>
+                                                    {% endif %}
+                                                    
+                                                    <!-- Aperçu du fichier existant -->
+                                                    {% if form.instance.pk and form.instance.file %}
+                                                    <div class="mt-2">
+                                                        <small>Fichier actuel :</small>
+                                                        <div class="d-flex align-items-center mt-1">
+                                                            <i class="fas fa-{% if form.instance.media_type == 'image' %}image{% elif form.instance.media_type == 'video' %}video{% else %}file{% endif %} me-2"></i>
+                                                            <a href="{{ form.instance.file.url }}" target="_blank">
+                                                                {{ form.instance.filename }}
+                                                            </a>
+                                                        </div>
+                                                        {% if form.DELETE %}
+                                                        <div class="form-check mt-2">
+                                                            {{ form.DELETE }}
+                                                            <label class="form-check-label text-danger" for="{{ form.DELETE.id_for_label }}">
+                                                                Supprimer ce fichier
+                                                            </label>
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    {{ form.media_type.label_tag }}
+                                                    {{ form.media_type }}
+                                                    {% if form.media_type.help_text %}
+                                                    <small class="form-text text-muted">{{ form.media_type.help_text }}</small>
+                                                    {% endif %}
+                                                    {% if form.media_type.errors %}
+                                                    <div class="invalid-feedback d-block">
+                                                        {{ form.media_type.errors }}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div class="form-group">
+                                                    {{ form.caption.label_tag }}
+                                                    {{ form.caption }}
+                                                    {% if form.caption.help_text %}
+                                                    <small class="form-text text-muted">{{ form.caption.help_text }}</small>
+                                                    {% endif %}
+                                                    {% if form.caption.errors %}
+                                                    <div class="invalid-feedback d-block">
+                                                        {{ form.caption.errors }}
+                                                    </div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-1 d-flex align-items-end">
+                                                <div class="form-group w-100">
+                                                    <div class="form-check form-switch">
+                                                        {{ form.is_featured }}
+                                                        <label class="form-check-label" for="{{ form.is_featured.id_for_label }}">
+                                                            Mise en avant
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {{ form.id }}
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <div class="alert alert-info mt-3">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Vous pouvez ajouter jusqu'à 10 fichiers par service. Taille maximale : 10 Mo par fichier.
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between">
+                            <a href="{% if form.instance.pk %}{% url 'service_detail' slug=form.instance.slug %}{% else %}{% url 'service_list' %}{% endif %}" 
+                               class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-2"></i> Annuler
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save me-2"></i> Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{{ form.media.js }}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$(document).ready(function() {
+    // Gestion dynamique des formulaires de fichiers
+    function updateFormIndices() {
+        $('#formset-container .media-formset-item').each(function(i) {
+            $(this).find('input, select, textarea, label').each(function() {
+                if ($(this).attr('name')) {
+                    $(this).attr('name', $(this).attr('name').replace(/\d+/, i));
+                }
+                if ($(this).attr('id')) {
+                    $(this).attr('id', $(this).attr('id').replace(/\d+/, i));
+                }
+                if ($(this).attr('for')) {
+                    $(this).attr('for', $(this).attr('for').replace(/\d+/, i));
+                }
+            });
+        });
+        
+        // Mettre à jour le champ TOTAL_FORMS
+        $('#id_mediafile_set-TOTAL_FORMS').val($('#formset-container .media-formset-item').length);
+    }
+    
+    // Ajouter un nouveau formulaire
+    $('#add-more').click(function() {
+        const formCount = $('#formset-container .media-formset-item').length;
+        const template = $('#formset-container .media-formset-item').first().clone();
+        
+        // Réinitialiser les valeurs
+        template.find('input[type=file]').val('');
+        template.find('input[type=text], textarea').val('');
+        template.find('select').prop('selectedIndex', 0);
+        template.find('.custom-file-label').text('Choisir un fichier');
+        template.find('.file-preview').remove();
+        
+        // Mettre à jour les IDs et noms
+        template.find('input, select, textarea, label').each(function() {
+            if ($(this).attr('name')) {
+                $(this).attr('name', $(this).attr('name').replace(/\d+/, formCount));
+            }
+            if ($(this).attr('id')) {
+                $(this).attr('id', $(this).attr('id').replace(/\d+/, formCount));
+            }
+            if ($(this).attr('for')) {
+                $(this).attr('for', $(this).attr('for').replace(/\d+/, formCount));
+            }
+        });
+        
+        // Ajouter le bouton de suppression
+        if (!template.find('.remove-form').length) {
+            template.append('<button type="button" class="btn btn-sm btn-danger remove-form mt-2">' +
+                          '<i class="fas fa-trash me-1"></i> Supprimer' +
+                          '</button>');
+        }
+        
+        // Ajouter le nouveau formulaire
+        $('#formset-container').append(template);
+        updateFormIndices();
+    });
+    
+    // Supprimer un formulaire
+    $(document).on('click', '.remove-form', function() {
+        if ($('#formset-container .media-formset-item').length > 1) {
+            $(this).closest('.media-formset-item').remove();
+            updateFormIndices();
+        } else {
+            alert('Au moins un fichier est requis.');
+        }
+    });
+    
+    // Aperçu des images
+    $(document).on('change', 'input[type=file]', function(e) {
+        const input = this;
+        const container = $(this).closest('.media-formset-item');
+        
+        // Supprimer les aperçus existants
+        container.find('.file-preview').remove();
+        
+        if (input.files && input.files[0]) {
+            const file = input.files[0];
+            const fileType = file.type.split('/')[0];
+            
+            // Afficher le nom du fichier
+            const fileName = file.name;
+            const fileSize = (file.size / 1024 / 1024).toFixed(2); // Taille en Mo
+            
+            const previewDiv = $('<div class="file-preview"></div>');
+            
+            if (fileType === 'image') {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewDiv.append(`
+                        <div class="file-preview-item">
+                            <img src="${e.target.result}" class="preview-image">
+                            <div class="file-preview-caption">${fileName}</div>
+                            <small class="text-muted">${fileSize} Mo</small>
+                        </div>
+                    `);
+                }
+                reader.readAsDataURL(file);
+            } else {
+                let iconClass = 'file';
+                if (fileType === 'video') iconClass = 'video';
+                else if (fileType === 'audio') iconClass = 'audio';
+                else if (file.name.endsWith('.pdf')) iconClass = 'file-pdf';
+                else if (file.name.endsWith('.doc') || file.name.endsWith('.docx')) iconClass = 'file-word';
+                else if (file.name.endsWith('.xls') || file.name.endsWith('.xlsx')) iconClass = 'file-excel';
+                
+                previewDiv.append(`
+                    <div class="file-preview-item">
+                        <i class="fas fa-${iconClass} fa-3x mb-2"></i>
+                        <div class="file-preview-caption">${fileName}</div>
+                        <small class="text-muted">${fileSize} Mo</small>
+                    </div>
+                `);
+            }
+            
+            container.append(previewDiv);
+        }
+    });
+    
+    // Initialiser les aperçus pour les fichiers existants
+    $('.media-formset-item').each(function() {
+        const fileInput = $(this).find('input[type=file]');
+        if (fileInput.val()) {
+            fileInput.trigger('change');
+        }
+    });
+});
+</script>
+{% endblock %}

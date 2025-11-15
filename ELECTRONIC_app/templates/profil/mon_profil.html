@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Mon profil</h2>
+    <div class="card mt-3">
+        <div class="card-body d-flex">
+            <div class="mr-4">
+                <img src="{{ profile.profile_picture.url }}" alt="Photo de profil" class="img-thumbnail" style="width: 150px; height: 150px; object-fit: cover;">
+            </div>
+            <div>
+                <h4>{{ user.get_full_name|default:user.username }}</h4>
+                <p><strong>Email :</strong> {{ user.email }}</p>
+                <p><strong>Téléphone :</strong> {{ profile.phone|default:"Non renseigné" }}</p>
+                <p><strong>Adresse :</strong> {{ profile.address|default:"Non renseignée" }}</p>
+                <p><strong>Ville :</strong> {{ profile.city|default:"Non renseignée" }}</p>
+                <p><strong>Pays :</strong> {{ profile.country|default:"Non renseigné" }}</p>
+                <p><strong>Membre depuis :</strong> {{ join_date }}</p>
+                <p><strong>Dernière connexion :</strong> {{ last_login }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

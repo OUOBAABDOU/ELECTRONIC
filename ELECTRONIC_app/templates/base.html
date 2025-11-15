@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <title>OUOBA ELECTRONIC</title>
+    <style>
+        .welcome-message {
+            background-color: #f8f9fa;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            background-color: #007bff;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+  </head>
+  <body>
+      <!-- Barre de navigation -->
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-laptop-code mr-2"></i>ELECTRONIC
+            </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" 
+                    aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="fas fa-home"></i> Accueil
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'service' %}">
+                            <i class="fas fa-cogs"></i> Nos services
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'formation' %}">
+                            <i class="fas fa-graduation-cap"></i> Formation
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'publications' %}">
+                            <i class="fas fa-newspaper"></i> Publications
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">
+                            <i class="fas fa-envelope"></i> Contact
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav ml-auto">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" 
+                               role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <span class="user-avatar">{{ user.first_name|first|default:user.username|first|upper }}</span>
+                                <span>{{ user.get_full_name|default:user.username }}</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                                <span class="dropdown-header">Connecté en tant que</span>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="{% url 'mon_profil' %}">
+                                    <i class="fas fa-user-circle mr-2"></i>Mon profil
+                                </a>
+                                <a class="dropdown-item" href="{% url 'parametres' %}">
+                                    <i class="fas fa-cog mr-2"></i>Paramètres
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger" href="{% url 'deconnexion' %}">
+                                    <i class="fas fa-sign-out-alt mr-2"></i>Déconnexion
+                                </a>
+                            </div>
+                        </li>
+                    {% else %}
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="loginDropdown" role="button" 
+                               data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                <i class="fas fa-sign-in-alt mr-1"></i> Connexion
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right p-3" style="min-width: 300px;">
+                                <h6 class="dropdown-header text-center mb-3">Connexion à votre compte</h6>
+                                <form method="post" action="{% url 'connexion' %}" class="px-2">
+                                    {% csrf_token %}
+                                    <div class="form-group mb-2">
+                                        <input type="text" name="username" class="form-control form-control-sm" 
+                                               placeholder="Nom d'utilisateur" required>
+                                    </div>
+                                    <div class="form-group mb-3">
+                                        <input type="password" name="password" class="form-control form-control-sm" 
+                                               placeholder="Mot de passe" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-block btn-sm">
+                                        Se connecter
+                                    </button>
+                                </form>
+                                <div class="dropdown-divider my-2"></div>
+                                <div class="text-center">
+                                    <small class="text-muted d-block mb-1">Pas encore inscrit ?</small>
+                                    <a href="{% url 'inscription' %}" class="btn btn-outline-primary btn-sm">
+                                        Créer un compte
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item d-none d-md-block">
+                            <a class="nav-link" href="{% url 'inscription' %}">
+                                <i class="fas fa-user-plus mr-1"></i> Inscription
+                            </a>
+                        </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- Message de bienvenue -->
+    {% if user.is_authenticated %}
+    <div class="welcome-message">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <i class="fas fa-user-circle mr-2"></i>
+                    <strong>Bienvenue, {{ user.get_full_name|default:user.username }} !</strong>
+                    <span class="text-muted ml-2">Heureux de vous revoir sur ELECTRONIC</span>
+                </div>
+                <div>
+                    <small class="text-muted">
+                        <i class="far fa-calendar-alt mr-1"></i> {{ current_date|date:"l d F Y" }}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Contenu principal -->
+    <div class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+
+        {% endblock %}
+
+    <footer class="bg-dark text-white pt-4 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-left mb-3 mb-md-0">
+                    <h5 class="text-uppercase mb-3">ELECTRONIC</h5>
+                    <p class="mb-0">Votre partenaire en électronique et formation technique</p>
+                </div>
+                <div class="col-md-6 text-center text-md-right">
+                    <h5 class="text-uppercase mb-3">Liens rapides</h5>
+                    <a href="{% url 'connexion' %}" class="text-white mr-3">Connexion</a>
+                    <a href="{% url 'inscription' %}" class="text-white mr-3">Inscription</a>
+                    <a href="{% url 'contact' %}" class="text-white">Contact</a>
+                </div>
+            </div>
+            <hr class="bg-light my-3">
+            <div class="text-center">
+                <p class="mb-0">&copy; {% now "Y" %} Tous droits réservés - Développé par OUOBA ELECTRONIC</p>
+            </div>
+        </div>
+    </footer>
+    <!-- Optional JavaScript -->
+    <!-- jQuery first, then Popper.js, then Bootstrap JS -->
+    <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.4.1/dist/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
+  </body>
+</html>

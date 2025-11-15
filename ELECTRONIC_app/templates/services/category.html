@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category_name }} - Electronic{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">{{ category_name }}</h1>
+    <p class="lead">{{ category_description }}</p>
+    
+    <div class="row">
+        {% for service in services %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                {% with featured_image=service.media_files.all|first %}
+                {% if featured_image %}
+                    <img src="{{ featured_image.file.url }}" class="card-img-top" alt="{{ service.title }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-light text-center py-5" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-image fa-5x text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ service.title }}</h5>
+                    <p class="card-text">{{ service.description|truncatewords:20 }}</p>
+                    {% if service.price %}
+                        <p class="font-weight-bold">{{ service.price }} FCFA</p>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'service_detail' slug=service.slug %}" class="btn btn-primary">Voir les détails</a>
+                </div>
+                {% endwith %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                Aucun service disponible dans cette catégorie pour le moment.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

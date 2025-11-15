@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+  <h1 class="visually-hidden">📩 Nous contactez</h1>
+  <div class="container px-4 py-5" id="featured-3">
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-2">
+      <div class="col">
+        <h3>Contacter-nous pour tous vos besoins d'assistance</h3>
+        <p>Connecté en tant que {{ user.get_full_name|default:user.username }} ({{ user.email }})</p>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-success">Envoyer</button>
+        </form>
+        <div class="text-center mt-4">
+          <p>Ou contactez-nous directement via WhatsApp :</p>
+          <a href="https://wa.me/+22654516665" target="_blank" class="btn btn-success">
+            📱 Discuter sur WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="col">
+        <h4>Vos messages</h4>
+        {% if user_messages %}
+          <ul class="list-group">
+            {% for m in user_messages %}
+              <li class="list-group-item">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    <strong>{{ m.subject|default:"(Sans sujet)" }}</strong><br>
+                    <small class="text-muted">{{ m.created_at|date:"d/m/Y H:i" }}</small>
+                    <p class="mb-1">{{ m.message }}</p>
+                  </div>
+                  <div class="text-right">
+                    <a href="{% url 'edit_message' m.pk %}" class="btn btn-sm btn-primary mb-1">Modifier</a>
+                    <form method="post" action="{% url 'delete_message' m.pk %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                    </form>
+                  </div>
+                </div>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="text-muted">Vous n'avez pas encore envoyé de message.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

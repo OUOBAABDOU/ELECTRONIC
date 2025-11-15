@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-dark text-white py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Bienvenue sur OUOBA ELECTRONIC</h1>
+                <p class="lead mb-4">Votre plateforme complète pour l'électronique, la formation et les services techniques.</p>
+                <div class="d-grid gap-2 d-sm-flex">
+                    <a href="{% if user_authenticated %}{% url 'service' %}{% else %}{% url 'inscription' %}{% endif %}" 
+                       class="btn btn-primary btn-lg px-4 me-sm-3">
+                        {{ 'Découvrir nos services'|default:"Commencer maintenant" }}
+                    </a>
+                    {% if not user_authenticated %}
+                    <a href="{% url 'connexion' %}" class="btn btn-outline-light btn-lg px-4">
+                        Se connecter
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
+                     alt="Électronique" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- À propos -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <h2 class="mb-4">Notre Mission</h2>
+                <p class="lead">Nous rendons l'électronique accessible à tous grâce à des formations de qualité et des services professionnels.</p>
+                <p>Que vous soyez débutant passionné ou professionnel aguerri, notre plateforme vous propose les ressources et l'accompagnement nécessaires pour réussir vos projets électroniques.</p>
+                <a href="{% url 'inscription' %}" class="btn btn-outline-primary mt-3">Rejoignez-nous</a>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-users fa-2x text-primary mb-3"></i>
+                                <h3 class="h5">Communauté Active</h3>
+                                <p class="mb-0">Rejoignez une communauté de passionnés d'électronique</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-book-open fa-2x text-primary mb-3"></i>
+                                <h3 class="h5">Ressources Complètes</h3>
+                                <p class="mb-0">Accédez à des tutoriels et guides détaillés</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-tools fa-2x text-primary mb-3"></i>
+                                <h3 class="h5">Support Expert</h3>
+                                <p class="mb-0">Bénéficiez de l'aide de professionnels</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="card-body text-center p-4">
+                                <i class="fas fa-rocket fa-2x text-primary mb-3"></i>
+                                <h3 class="h5">Projets Innovants</h3>
+                                <p class="mb-0">Découvrez des projets inspirants</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Nos Services</h2>
+            <p class="lead">Découvrez nos solutions complètes pour tous vos besoins en électronique</p>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-lg bg-soft-primary text-primary rounded-circle mb-4 mx-auto">
+                            <i class="fas {{ service.icone }} fa-2x"></i>
+                        </div>
+                        <h3 class="h5 mb-3">{{ service.titre }}</h3>
+                        <p class="mb-4">{{ service.description }}</p>
+                        <a href="{% url service.lien|lower %}" class="btn btn-sm btn-outline-primary">
+                            En savoir plus <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Dernières Publications -->
+{% if publications %}
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2>Dernières Actualités</h2>
+            <p class="lead">Restez informé des dernières nouveautés et tutoriels</p>
+        </div>
+        <div class="row g-4">
+            {% for pub in publications %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 border-0 shadow-sm hover-shadow transition">
+                    {% if pub.image %}
+                    <img src="{{ pub.image.url }}" class="card-img-top" alt="{{ pub.titre }}" style="height: 200px; object-fit: cover;">
+                    {% endif %}
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <span class="badge bg-primary me-2">Nouveau</span>
+                            <small class="text-muted">{{ pub.created_at|date:"d M Y" }}</small>
+                        </div>
+                        <h3 class="h5">{{ pub.titre }}</h3>
+                        <p class="card-text">{{ pub.resume|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0">
+                        <a href="{% url 'publication-detail' pub.id %}" class="btn btn-sm btn-outline-primary">
+                            Lire l'article <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-5">
+            <a href="{% url 'publications' %}" class="btn btn-primary px-4">
+                Voir toutes les publications
+            </a>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="mb-4">Prêt à démarrer votre aventure en électronique ?</h2>
+                <p class="lead mb-4">Rejoignez notre communauté dès aujourd'hui et accédez à des ressources exclusives, des tutoriels détaillés et un support personnalisé.</p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    {% if not user_authenticated %}
+                    <a href="{% url 'inscription' %}" class="btn btn-light btn-lg px-4">
+                        S'inscrire maintenant
+                    </a>
+                    <a href="{% url 'connexion' %}" class="btn btn-outline-light btn-lg px-4">
+                        Se connecter
+                    </a>
+                    {% else %}
+                    <a href="{% url 'service' %}" class="btn btn-light btn-lg px-4">
+                        Découvrir nos services <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Rapide -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="mb-4">Une question ?</h2>
+                <p class="lead mb-4">Notre équipe est là pour vous aider. N'hésitez pas à nous contacter pour toute demande d'information.</p>
+                <a href="{% if user_authenticated %}{% url 'contact' %}{% else %}{% url 'connexion' %}?next={% url 'contact' %}{% endif %}" 
+                   class="btn btn-primary btn-lg px-4">
+                    Nous contacter
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.hover-shadow {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+}
+</style>
+{% endblock %}

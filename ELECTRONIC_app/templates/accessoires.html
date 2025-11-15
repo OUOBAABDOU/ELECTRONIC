@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+  <h1 class="visually-hidden">🛒Accessoires</h1>
+  <div class="container px-4 py-5" id="featured-3">
+    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
+      <div class="feature col">
+        <div class="feature-icon bg-primary bg-gradient">
+          <svg class="bi" width="1em" height="1em"><use xlink:href="#collection"/></svg>
+        </div>
+        <h2>Chargeurs, câbles USB, claviers, souris</h2>
+        <p>Chargeurs : servent à recharger la batterie des téléphones, tablettes, etc.
+          Câbles USB : permettent de connecter des appareils pour charger ou transférer des données.
+          Claviers : permettent de taper du texte et de contrôler un ordinateur.
+          Souris : servent à déplacer le curseur et interagir avec l’ordinateur.</p>
+        <a href="#" class="icon-link">
+          decouvrir
+          <svg class="bi" width="1em" height="1em"><use xlink:href="#chevron-right"/></svg>
+        </a>
+      </div>
+      <div class="feature col">
+        <div class="feature-icon bg-primary bg-gradient">
+          <svg class="bi" width="1em" height="1em"><use xlink:href="#people-circle"/></svg>
+        </div>
+        <h2>Modules Arduino, capteurs, kits de prototypage</h2>
+        <p>Modules Arduino : ce sont des petites cartes ou composants que l’on connecte à une 
+           carte Arduino pour ajouter des fonctions (ex : module Wi-Fi, module Bluetooth).
+
+            Capteurs : dispositifs qui détectent des informations de l’environnement 
+            (lumière, température, distance, mouvement) et envoient les données à Arduino.
+
+            Kits de prototypage : ensembles complets comprenant une carte Arduino, des capteurs, 
+            des modules, des fils, et des composants pour apprendre et créer des projets électroniques.</p>
+        <a href="#" class="icon-link">
+          decouvrir
+          <svg class="bi" width="1em" height="1em"><use xlink:href="#chevron-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
