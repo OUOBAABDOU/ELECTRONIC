@@ -102,6 +102,10 @@ ELECTRONIC/
 └── runtime.txt            # Version de Python
 ```
 
+## Documentation complémentaire
+
+- [Cahier des charges — Application de gestion de commerce universelle](docs/cahier_des_charges_application_commerce.md)
+
 ## Licence
 
 Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
